@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>易经六十四卦 · 结构交互实验室</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header>
+  <div><h1>易经 · 六十四卦结构实验室</h1><div class="sub">I CHING 64 HEXAGRAMS — 把视频里的七个想法变成能点、能拖、能改的交互</div></div>
+  <div class="spacer"></div>
+  <span class="badge" id="engineBadge">引擎自检中…</span>
+  <button id="quitBtn" title="关闭本地服务并退出">退出</button>
+</header>
+<nav class="tabs" id="tabs">
+  <button class="tab on" data-t="s1">生成</button>
+  <button class="tab" data-t="s2">方圆</button>
+  <button class="tab" data-t="s3">错综</button>
+  <button class="tab" data-t="s4">互变</button>
+  <button class="tab" data-t="s6">消息</button>
+  <button class="tab" data-t="s7">八宫</button>
+  <button class="tab" data-t="s8">解读</button>
+  <button class="tab" data-t="s9">变卦</button>
+  <button class="tab" data-t="s10">爻辞库</button>
+</nav>
+<main>
+
+<section id="s1" class="on">
+  <div class="sec-title">01 · 生成 GENESIS</div>
+  <div class="sec-desc">太极 → 两仪 → 四象 → 八卦 → 十六 → 三十二 → 六十四（邵雍加一倍法）。点击任一层节点，看它由上一层的哪一爻分出。</div>
+  <div class="panel">
+    <div class="row">
+      <div class="col" style="flex:2"><div id="tree"></div></div>
+      <div class="col">
+        <div class="lbl">当前节点</div>
+        <div id="treeInfo" class="txt">点击树上的节点查看二进制构成。</div>
+        <div class="lbl">两种生法</div>
+        <div class="txt" style="font-size:12px">加一倍法：每一层在末尾追加一爻（0 阴 / 1 阳），2ⁿ 翻倍。<br>八卦相重：两个八卦上下相叠，8 × 8 = 64。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="s2">
+  <div class="sec-title">02 · 方圆 SHAO YONG</div>
+  <div class="sec-desc">伏羲六十四卦圆图与方图。乾南坤北，阳生于复，阴生于姤。点任一卦，高亮它的错卦（对径）与方图对角。</div>
+  <div class="panel">
+    <div class="fangyuan">
+      <div><div class="center mini" style="margin-bottom:8px">圆图 · 先天卦序（乾→夬→…→坤）</div><div class="circle-wrap"><svg id="circleSvg" viewBox="0 0 440 440"></svg></div></div>
+      <div><div class="center mini" style="margin-bottom:8px">方图 · 外乾内坤</div><div class="square-grid" id="squareGrid"></div></div>
+    </div>
+    <div class="lbl">选中卦</div>
+    <div id="fyInfo" class="txt">点击圆图或方图中的任一卦。</div>
+  </div>
+</section>
+
+<section id="s3">
+  <div class="sec-title">03 · 错综 INVERSE / REVERSE</div>
+  <div class="sec-desc">错（旁通）：六爻阴阳全翻；综（反对）：整卦倒过来读；互（中四爻）：抽首尾看内核；相承：上下卦的家庭身份与五行生克。文王卦序「二二相耦，非覆即变」——28 对综、4 对错，合为 36 宫。</div>
+  <div class="panel">
+    <div class="row">
+      <div class="col">
+        <label>选择一卦 </label><select id="cxSelect"></select>
+        <div class="lbl">一卦三态</div>
+        <div class="grid g4" id="cxCards"></div>
+      </div>
+      <div class="col">
+        <div class="lbl">关系推导</div>
+        <div id="cxInfo" class="txt"></div>
+        <div class="lbl">三十六宫</div>
+        <div class="txt" style="font-size:12px">56 ÷ 2 + 8 = 36<br>64 卦中 8 卦倒转仍是自己（乾、坤、坎、离、大过、小过、颐、中孚），其余 56 卦两两相综成 28 对；再加 4 对错卦，共 36 宫。<br><span style="color:var(--gold)">「三十六宫都是春」——邵雍</span></div>
+      </div>
+    </div>
+    <div class="lbl" style="margin-top:18px">逻辑与理解应用 · 随卦更新</div>
+    <div id="cxTeach"></div>
+  </div>
+</section>
+
+<section id="s4">
+  <div class="sec-title">04 · 互变 NUCLEAR / MUTATION</div>
+  <div class="sec-desc">互卦取中间四爻（二三四五爻）；变卦是六维立方体上走一步——改变任一爻就到相邻的卦。64 卦正好是六维超立方体的 64 个顶点。</div>
+  <div class="panel">
+    <div class="row">
+      <div class="col">
+        <label>选择一卦 </label><select id="hbSelect"></select>
+        <div class="lbl">互卦：取中间四爻反复收缩</div>
+        <div id="huChain" class="txt"></div>
+        <div class="lbl">点任一爻 → 之卦</div>
+        <div id="bianList" class="txt"></div>
+      </div>
+      <div class="col">
+        <div class="lbl">六维立方体投影（64 顶点）</div>
+        <svg id="cube" viewBox="0 0 560 440"></svg>
+        <div class="hint">点的颜色：亮=选中卦，蓝=本卦所在，金=点中的之卦。点击圆点跳转。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="s6">
+  <div class="sec-title">06 · 消息 TWELVE PHASES</div>
+  <div class="sec-desc">十二消息卦对应十二月：复为冬至一阳生，姤为夏至一阴生。一年的阴阳消长就是一条连续的轨迹。</div>
+  <div class="panel">
+    <div id="xxBar"></div>
+    <div class="row" style="margin-top:16px">
+      <div class="col" style="flex:0 0 120px"><div id="xxGua"></div></div>
+      <div class="col">
+        <div class="lbl" id="xxName"></div>
+        <div class="kv" id="xxInfo"></div>
+        <div class="hint" style="margin-top:12px">阳爻数从复（1 阳）逐月增至乾（6 阳），再由姤（1 阴）逐月增至坤（6 阴）。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="s7">
+  <div class="sec-title">07 · 八宫 EIGHT PALACES</div>
+  <div class="sec-desc">京房八宫：本宫 → 一世…五世 → 游魂 → 归魂。世应相隔、八宫五行，64 卦一卦不漏。点击任一格看它的卦辞爻辞。</div>
+  <div class="panel">
+    <div style="overflow-x:auto"><table class="palace-table" id="palaceTable"></table></div>
+    <div class="row" style="margin-top:16px">
+      <div class="col" style="flex:0 0 130px"><div id="palGua"></div></div>
+      <div class="col detail-scroll"><div class="lbl" id="palName"></div><div id="palText" class="txt"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="s8">
+  <div class="sec-title">08 · 解读 READING ROOM</div>
+  <div class="sec-desc">64 卦逐卦解读：一句话命题、现实症状与场景、行动主线；卦象旁附八卦象性与序卦因果相受；下接经文象辞、南怀瑾《易经杂说》、倪师《人间道》、倪师《四柱命卦》、周易正义。经传由繁体转简体，条目原名保留可回查。</div>
+  <div class="panel">
+    <div class="row" style="align-items:flex-end;margin-bottom:16px">
+      <div><label>选择一卦 </label><select id="rdSel"></select></div>
+      <div class="hint" id="rdBadge">正在载入解读数据…</div>
+    </div>
+    <div class="row">
+      <div class="col" style="flex:0 0 230px"><div id="rdGua"></div><div id="rdTrigram" class="rd-trigram"></div></div>
+      <div class="col detail-scroll">
+        <div class="rd-theme" id="rdTheme"></div>
+        <div class="rd-symptom" id="rdSymptom"></div>
+        <div class="rd-scenes" id="rdScenes"></div>
+        <div class="rd-pivot" id="rdPivot"></div>
+        <div class="rd-quote" id="rdQuote"></div>
+      </div>
+    </div>
+  </div>
+  <div class="rd-xu" id="rdXu"></div>
+  <div class="rd-tabs" id="rdTabs">
+    <button class="rd-tab on" data-k="classic">经文与象辞</button>
+    <button class="rd-tab" data-k="nan">南怀瑾 · 易经杂说</button>
+    <button class="rd-tab" data-k="renjian">倪师《人间道》</button>
+    <button class="rd-tab" data-k="minggua">倪师《四柱命卦》</button>
+    <button class="rd-tab" data-k="zheng">周易正义</button>
+    <button class="rd-tab" data-k="source">来源与边界</button>
+  </div>
+  <div class="panel" id="rdBody"></div>
+</section>
+
+<section id="s9">
+  <div class="sec-title">09 · 变卦 BIAN GUA</div>
+  <div class="sec-desc">点任一爻翻转阴阳，即时看到新的卦。交互为原生 JS 实现；卦象、卦序、卦辞与六爻爻辞由本项目 gua64.json 派生（经文为古籍公版，见 build_bian_data.py）。仅供离线研习。</div>
+  <div class="panel">
+    <div class="row" style="align-items:flex-start">
+      <div style="flex:0 0 210px">
+        <div id="bianGua"></div>
+        <div class="bian-peek" id="bianPeek"></div>
+      </div>
+      <div class="col">
+        <div class="bian-head"><span class="bian-num" id="bianNum"></span> <b id="bianName"></b></div>
+        <div class="bian-detail" id="bianDetail"></div>
+        <div class="bian-meta">卦象 <code id="bianXiang"></code>（1阳 0阴 · 自初爻至上爻）</div>
+        <div class="bian-yaolist" id="bianYaos"></div>
+        <div class="hint" id="bianHint"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="s10">
+  <div class="sec-title">09 · 爻辞库 YAO CI DATABASE</div>
+  <div class="sec-desc">384 爻全文与机器可读标签。吉 133 / 中 187 / 凶 64。标签完全取自爻辞判词——所以用判词去预测标签属于循环论证，本模块只做查询与统计，不做预测。源自 muyen/decoding-iching 离线研究台。</div>
+  <div class="panel">
+    <div class="row">
+      <div class="col" style="flex:0 0 300px">
+        <label>检索爻辞</label><input type="text" id="yaociQ" placeholder="输入关键字，如 潜龙 / 无咎 / 利贞">
+        <div class="lbl">吉凶标签</div>
+        <div id="yaociLab">
+          <span class="tag ji" data-v="1">吉 133</span><span class="tag zhong" data-v="0">中 187</span><span class="tag xiong" data-v="-1">凶 64</span>
+        </div>
+        <div class="lbl">卦</div>
+        <select id="yaociGua"><option value="">全部 64 卦</option></select>
+        <div class="lbl">爻位</div>
+        <select id="yaociPos"><option value="">全部爻位</option><option>初</option><option>二</option><option>三</option><option>四</option><option>五</option><option>上</option></select>
+        <div class="hint" id="yaociCount"></div>
+        <div class="yaoci-warn" style="margin-top:14px">标签由判词关键词抽取。原作者明确警告：任何「用判词预测标签」的模型都是循环论证。</div>
+      </div>
+      <div class="col">
+        <div class="lbl">结果</div>
+        <div id="yaociList" style="max-height:640px;overflow:auto"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<script src="js/engine.js"></script>
+<script>
+var GUA = null;
+fetch('data/gua64.json').then(function(r){return r.json();}).then(function(d){GUA=d.rows;init();});
+function guaByKw(kw){return GUA[kw-1];}
+function guaByName(n){return GUA.find(function(g){return g.name===n;});}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function guaHtml(lines,opt){
+  opt=opt||{};
+  var w=opt.w||60, h=opt.h||7, gap=opt.gap||4;
+  var annotated=!!(opt.up||opt.lo);
+  var s=annotated?'<div class="gua-annotated">':'';
+  s+='<div class="gua" style="--gw:'+w+'px;--yh:'+h+'px;gap:'+gap+'px">';
+  // lines[0] 是初爻（最下），按从上到下的显示顺序绘制：上爻 → 初爻
+  for(var i=5;i>=0;i--){
+    var yin=lines[i]===0;
+    var dong=(opt.dong&&opt.dong.indexOf(i)>=0)?' dong':'';
+    // 阳爻 = 一条完整实线（—），阴爻 = 中间断开的两段短线（--）
+    s+= yin
+      ? '<div class="yao yin'+dong+'"><i></i><i></i></div>'
+      : '<div class="yao'+dong+'"><i></i></div>';
+  }
+  s+='</div>';
+  if(annotated){
+    s+='<div class="gua-side"><span class="up">'+esc(opt.up||'')+'</span><span class="lo">'+esc(opt.lo||'')+'</span></div>';
+    s+='</div>';
+  }
+  return s;
+}
+function tabInit(){
+  document.querySelectorAll('.tab').forEach(function(b){
+    b.onclick=function(){
+      document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');});
+      document.querySelectorAll('section').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      document.getElementById(b.dataset.t).classList.add('on');
+    };
+  });
+}
+function init(){
+  var errs=YJ.selfCheck();
+  var badge=document.getElementById('engineBadge');
+  badge.textContent=errs.length?('自检失败 '+errs.length):'引擎自检 0 错误 · 64 卦';
+  badge.style.color=errs.length?'var(--red)':'var(--gold)';
+  tabInit();
+  Modules.buildTree(); Modules.buildFangyuan(); Modules.buildCuo(); Modules.buildHuanBian();
+  Modules.buildXiaoxi(); Modules.buildPalace();
+  Reader.init();
+  if(window.Bian) Bian.init();
+  if(window.Yaoci) Yaoci.init();
+  document.getElementById('quitBtn').onclick=function(){
+    fetch('/quit').then(function(){document.body.innerHTML='<div style="padding:40px;color:#d4af77;font:16px serif">已退出。可以关闭这个窗口了。</div>';});
+  };
+}
+</script>
+<script src="js/reader.js"></script>
+<script src="js/modules.js"></script>
+<script src="js/bian.js"></script>
+<script src="js/yaoci.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# 打包产物
+build/
+dist/
+__pycache__/
+*.pyc
+
+# 本地讲义包（受版权保护，不入库）
+www/data/lectures.json
+www/data/lectures.json.*
+
+# 数据备份与中间文件
+www/data/*.bak*
+
+# 内部工作文档（含本机路径，不入库）
+开源发布交接清单.md
